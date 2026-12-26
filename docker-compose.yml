@@ -1,0 +1,7 @@
+services:
+  client-satisfaction-demo:
+    build: .
+    container_name: client-satisfaction-demo
+    ports:
+      - "8080:80"
+    restart: unless-stopped

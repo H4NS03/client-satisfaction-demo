@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USTP Jasaan | Client Satisfaction Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">U</span><div><strong>USTP JASAAN</strong><small>CLIENT SATISFACTION SYSTEM</small></div></div>
+    <nav><button data-view="survey">Survey</button><button data-view="records">Records</button><button data-view="ratings">Ratings</button></nav>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">CLIENT FEEDBACK PORTAL</p><h1>Your feedback helps us improve.</h1>
+      <p class="intro">Share your experience with a campus office. This demonstration stores submissions only in this browser.</p></div>
+      <div class="welcome-icon">✦</div>
+    </section>
+    <section class="layout view" id="survey">
+      <form id="surveyForm" class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">SURVEY FORM</p><h2>Rate a campus service</h2></div><span class="step">01 / 01</span></div>
+        <label for="department">Department / Office</label>
+        <select id="department" required>
+          <option value="">Select an office</option><option>Information Technology</option><option>Computer Science</option><option>Computer Engineering</option><option>Registrar</option><option>Library</option><option>Student Affairs</option>
+        </select>
+        <label for="service">Service availed</label>
+        <input id="service" required maxlength="80" placeholder="e.g. Student inquiry / Technical assistance">
+        <label>How satisfied are you?</label>
+        <div class="rating" role="radiogroup" aria-label="Satisfaction rating">
+          <label><input type="radio" name="rating" value="1" required><span>1<br><small>Poor</small></span></label>
+          <label><input type="radio" name="rating" value="2"><span>2<br><small>Fair</small></span></label>
+          <label><input type="radio" name="rating" value="3"><span>3<br><small>Good</small></span></label>
+          <label><input type="radio" name="rating" value="4"><span>4<br><small>Very good</small></span></label>
+          <label><input type="radio" name="rating" value="5"><span>5<br><small>Excellent</small></span></label>
+        </div>
+        <label for="comments">Comments <span class="optional">(optional)</span></label>
+        <textarea id="comments" rows="4" maxlength="500" placeholder="Tell us about your experience..."></textarea>
+        <button type="submit">Submit feedback <span>→</span></button>
+        <p id="notice" class="notice" role="status"></p>
+      </form>
+      <aside class="panel summary">
+        <p class="eyebrow">DEMO OVERVIEW</p><h2>Feedback snapshot</h2>
+        <div class="metric"><span>Saved submissions</span><strong id="count">0</strong></div>
+        <div class="metric"><span>Average rating</span><strong id="average">—</strong></div>
+        <div class="metric"><span>Latest department</span><strong id="latest">—</strong></div>
+        <div class="privacy"><strong>Demo notice</strong><p>This sample has no database or login. Entries stay only in this browser, and anyone using it can see them. Do not enter real personal information.</p></div>
+      </aside>
+    </section>
+    <section class="panel view" id="records" hidden>
+      <h2>Client records</h2>
+      <div class="actions"><button id="export">Download CSV</button><button id="clear">Delete all records</button></div>
+      <div class="scroll"><table><thead><tr><th>Date</th><th>Office</th><th>Service</th><th>Rating</th><th>Comments</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <section class="panel view" id="ratings" hidden>
+      <h2>Average rating by office</h2>
+      <div id="bars"></div>
+    </section>
+    <footer>USTP Jasaan · Client Satisfaction System · Training deployment only</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
