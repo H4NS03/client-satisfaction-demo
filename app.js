@@ -39,10 +39,9 @@ function render() {
   $("#bars").replaceChildren(...offices.map((office) => {
     const list = submissions.filter((e) => e.department === office);
     const item = el("div", `${office}: ${average(list).toFixed(1)} / 5 (${list.length})`, "bar");
-    const meter = document.createElement("meter");
-    meter.max = 5;
-    meter.value = average(list);
-    item.append(meter);
+    const fill = document.createElement("i");
+    fill.style.width = `${average(list) * 20}%`;
+    item.append(fill);
     return item;
   }));
   if (!n) $("#bars").append(el("p", "No ratings yet. Submit the survey to see them here."));
@@ -99,3 +98,10 @@ $("#clear").addEventListener("click", () => {
 
 render();
 show("survey");
+
+for (let i = 0; i < 18; i++) {
+  const dot = el("span", "", "dot");
+  const size = 4 + Math.random() * 7;
+  dot.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-duration:${5 + Math.random() * 7}s;animation-delay:-${Math.random() * 8}s`;
+  $(".welcome").append(dot);
+}
